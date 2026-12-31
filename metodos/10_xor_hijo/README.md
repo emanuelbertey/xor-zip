@@ -1,25 +1,25 @@
-# 10 Bloque hijo XOR
+# 10 Bloque hijo XOR, con el xz de Emanuel
+
+xz es el metodo de Emanuel (el 03): diferencia por valor
+contra una referencia, codificada estilo Huffman. No LZMA.
 
 Dos bloques padre A y B, chicos (16 KB). El hijo es A xor B.
-Se comprime xz del hijo contra cada padre (padre+hijo en un
-flujo), se mira cuanto suma el hijo sobre cada padre y se
-queda el padre de mejor ganancia. Comparacion: A+B directo.
+Se comprime el hijo contra cada padre con el metodo de
+Emanuel y gana el padre de menor costo. Tambien se prueba
+rotar el padre B antes del xor.
 
-Medido en los PNG, bloque posicion 10 de cada archivo:
+Medido en un bloque de los PNG:
 
-| padres | xz hijo solo | hijo suma sobre A | hijo suma sobre B | mejor padre+hijo | A+B directo |
-|---|---:|---:|---:|---:|---:|
-| 0-1 | 16.444 | 16.712 | 16.556 | 32.176 | 31.480 |
-| 0-2 | 16.444 | 16.688 | 16.664 | 32.152 | 30.792 |
-| 1-2 | 16.444 | 16.556 | 16.688 | 32.560 | 31.808 |
-| 3-4 | 16.444 | 16.708 | 16.692 | 32.172 | 30.716 |
-| 5-6 | 16.444 | 16.700 | 16.384 | 32.588 | 32.520 |
+| variante | hijo contra A | hijo contra B | hijo contra B rotado |
+|---|---:|---:|---:|
+| sin rotar | 7,932 | 7,914 | - |
+| B rotado mitad | 7,931 | 7,989 | 7,909 |
+| B rotado cuarto | 7,930 | 7,989 | 7,911 |
+| B rotado 1 byte | 7,932 | 7,988 | 7,908 |
 
-Info: el hijo XOR de bloques PNG ya comprimidos sale
-incomprimible, 16.444 B para un bloque de 16.384 B, y
-padre+hijo siempre pierde contra guardar A+B directo.
-El XOR destruye la estructura que xz aprovecha. El hijo
-solo ganaria si los padres fueran muy parecidos, ahi el
-XOR seria casi todo ceros.
+Bits por byte. El hijo XOR cuesta casi 8: no baja, ni
+rotando un padre. El xor entre bloques PNG ya comprimidos
+no deja diferencia concentrada que Huffman pueda cobrar
+barato.
 
 Uso: python3 xor_hijo.py ../../tests/png/*.png
