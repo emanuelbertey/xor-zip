@@ -1,4 +1,19 @@
-# 09 Seed shift + rotate antes de xz
+# 09 Seed shift + rotate sobre el algoritmo del 03
+
+Lo correcto (Emanuel): el test 09 es el algoritmo del 03
+con seed. Cada archivo en 10 partes, cada parte pasea por
+todas las referencias, y antes de comparar la referencia se
+transforma con una seed: shift circular + rotacion de bits.
+Se prueban seeds 0-19, seed 0 es el 03 puro.
+Script: seed_sobre_03.py.
+
+Medido en los 10 PNG: **6,547 bits/byte**, igual que el 03
+puro. Las seeds no ganaron: las partes ya estan alineadas
+en la misma posicion, y shiftear/rotar la referencia rompe
+esa alineacion. La seed ayudaria si los datos vinieran
+desplazados o rotados de origen.
+
+## Pruebas anteriores, sobre xz (no era esto)
 
 La seed es un numero de entrada. Genera por bloque de
 64 KB un shift circular de bytes y una rotacion de bits.
