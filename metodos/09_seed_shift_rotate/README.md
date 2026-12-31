@@ -1,0 +1,24 @@
+# 09 Seed shift + rotate antes de xz
+
+La seed es un numero de entrada. Genera por bloque de
+64 KB un shift circular de bytes y una rotacion de bits.
+Se transforma todo, se comprime con xz afinado, y para
+recuperar se invierte con la misma seed.
+
+Medido en los 10 PNG mezclados:
+
+| seed | xz |
+|---|---:|
+| sin seed | 7.279.476 B |
+| 1 | 7.907.120 B |
+| 2 | 8.005.244 B |
+| 3 | 8.048.696 B |
+| 42 | 8.011.916 B |
+| 1234 | 7.943.460 B |
+
+Resultado: shift/rotate al azar empeora xz, porque rompe
+los patrones que xz aprovecha. La transformacion solo
+ayuda si se elige buscando match, como en el metodo 03/08,
+no al azar con seed.
+
+Uso: python3 seed_shift_rotate.py ../../tests/png/*.png
