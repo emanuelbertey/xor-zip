@@ -29,7 +29,8 @@ mejor referencia y transformacion por parte. Idea de Emanuel
 | metodos/06_xz_solido | mezcla solida + xz afinado | 7.279.414 B |
 | metodos/07_diccionario_zstd | diccionario entrenado | pierde en PNG, gana en codigo |
 | metodos/08_hibrido_match | **por parte: diferencia si hay match, zstd normal, xz si es muy diferente** | **6.900.709 B** |
-| metodos/09_seed_shift_rotate | seed que shiftea/rota bloques antes de xz | empeora: 7,91-8,05 MB |
+| metodos/09_seed_shift_rotate | seed shift/rotate sobre el 03 | 6,547, igual que el 03 |
+| metodos/10_xor_hijo | hijo = A xor B, xz contra cada padre | pierde contra A+B directo |
 
 Cada carpeta tiene su README con la explicacion y su script.
 
