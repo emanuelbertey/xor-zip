@@ -29,6 +29,7 @@ opuesto, y reporta el costo promedio estilo Huffman
 
 Medido 2026-12-31 con 10 PNG (8,7 MB, ya comprimidos por
 dentro): referencia unica directa 7,42 bits/byte, opuesto
-7,91. Con busqueda por partes el numero baja; ver salida
-del test. En datos crudos parecidos, donde la diferencia 0
-domina, el costo tiende a ~1 bit/byte.
+7,91. Buscando la mejor referencia por parte (10 partes,
+directo/opuesto): **6,547 bits/byte** promedio ponderado.
+En datos crudos parecidos, donde la diferencia 0 domina,
+el costo tiende a ~1 bit/byte.
