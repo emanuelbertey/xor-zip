@@ -31,11 +31,11 @@ def main():
         hijo = bytes(x ^ y for x, y in zip(A, B))
         xa, xb, xh = xz(A), xz(B), xz(hijo)
         xah, xbh, xab = xz(A + hijo), xz(B + hijo), xz(A + B)
-        print(f"padres {a}-{b}: xzA {xa} xzB {xb} xzHijo {xh} "
-              f"A+hijo {xah} B+hijo {xbh} A+B {xab}")
-        print(f"  hijo contra A suma {xah - xa}, contra B suma "
-              f"{xbh - xb}, mejor padre+hijo {min(xah, xbh)} "
-              f"contra A+B {xab}")
+        gana = a if xah < xbh else b
+        print(f"padres {a}-{b}: xz hijo solo {xh}, "
+              f"hijo con padre {a}: {xah}, hijo con padre {b}: {xbh}, "
+              f"gana padre {gana} con {min(xah, xbh)}, "
+              f"contra A+B directo {xab}")
 
 
 if __name__ == "__main__":
