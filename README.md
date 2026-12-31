@@ -16,10 +16,17 @@ Idea de Emanuel (2026-12-31):
 - Triangulacion: gana la combinacion que deja las diferencias
   mas concentradas en los valores comunes.
 
+## Estructura
+
+```
+src/test_diferencias.py   el test
+tests/png/                los 10 PNG de la prueba (8,7 MB)
+```
+
 ## Prueba
 
 ```
-python3 test_diferencias.py archivo1 archivo2 ... [--partes 10]
+python3 src/test_diferencias.py tests/png/*.png --partes 10
 ```
 
 Para cada parte de cada archivo prueba todas las referencias
