@@ -28,6 +28,7 @@ mejor referencia y transformacion por parte. Idea de Emanuel
 | metodos/05_zstd_solido | mezcla solida + zstd -19 | 7.355.038 B |
 | metodos/06_xz_solido | mezcla solida + xz afinado | 7.279.414 B |
 | metodos/07_diccionario_zstd | diccionario entrenado | pierde en PNG, gana en codigo |
+| metodos/08_hibrido_match | **por parte: diferencia si hay match, zstd normal, xz si es muy diferente** | **6.900.709 B** |
 
 Cada carpeta tiene su README con la explicacion y su script.
 
