@@ -22,3 +22,15 @@ ayuda si se elige buscando match, como en el metodo 03/08,
 no al azar con seed.
 
 Uso: python3 seed_shift_rotate.py ../../tests/png/*.png
+
+## Por parte, no solido
+
+Correccion de Emanuel: partir cada PNG en 10 como en el
+metodo 03 y meter seed sobre cada parte, probando seeds
+0-4 y quedandose con la mejor por parte (seed 0 = sin
+transformar). Script: seed_por_parte.py.
+
+Medido: xz por parte sin seed 8.077.952 B; mejor seed por
+parte 8.077.456 B. Gana solo 496 B: la seed 0 gano en 97
+de 100 partes. Shift/rotate de la parte sola, sin referencia
+contra la que matchear, casi nunca ayuda a xz.
